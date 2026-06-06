@@ -1,15 +1,22 @@
 {
-  "name": "abdullah-protfolio-client",
+  "name": "abdullah-portfolio-server",
   "private": true,
   "version": "1.0.0",
-  "description": "Abdullah portfolio monorepo",
+  "type": "module",
   "scripts": {
-    "dev": "npm run dev --prefix frontend",
-    "dev:backend": "npm run dev --prefix backend",
-    "build": "npm run build --prefix frontend",
-    "lint": "npm run lint --prefix frontend",
-    "preview": "npm run preview --prefix frontend",
-    "imgbb:upload": "npm run imgbb:upload --prefix frontend",
-    "seed": "npm run seed --prefix backend"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seedAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
 }

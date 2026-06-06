@@ -5,7 +5,11 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
+<<<<<<< HEAD
   globalIgnores(['dist', 'frontend/dist']),
+=======
+  globalIgnores(['dist']),
+>>>>>>> parent of 1989c57 (Reorganize monorepo: separate frontend and backend folders)
   {
     files: ['**/*.{js,jsx}'],
     extends: [
