@@ -2,42 +2,53 @@
 
 Express + MongoDB backend with JWT email/password auth.
 
-## Setup
+## Local setup
 
 ```bash
 npm install
 cp .env.example .env
+npm run seed
+npm run dev
 ```
 
-Fill in `.env`:
-- `MONGODB_URI`
-- `JWT_SECRET`
-- `ADMIN_EMAIL`
-- `ADMIN_PASSWORD` (for seed script)
+## Vercel deployment (server)
 
-Create the admin user in MongoDB:
+Set these **Environment Variables** in the Vercel server project:
+
+| Variable | Example |
+|----------|---------|
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | long random secret |
+| `ADMIN_EMAIL` | `abdu95873@gmail.com` |
+| `CLIENT_URL` | `http://localhost:5173,https://abdullah-protfolio-client.vercel.app` |
+
+After deploy, test: `https://your-server.vercel.app/health`
+
+Seed admin on production DB (run locally with production `MONGODB_URI` in `.env`):
 
 ```bash
 npm run seed
 ```
 
-Start the server:
+## Vercel deployment (client)
 
-```bash
-npm run dev
-```
+Set in the **client** Vercel project:
 
-## Auth routes
+| Variable | Example |
+|----------|---------|
+| `VITE_API_URL` | `https://abdullah-protfolio-server.vercel.app` |
+| `VITE_ADMIN_EMAIL` | same as `ADMIN_EMAIL` |
+| `VITE_IMGBB_API_KEY` | your ImgBB key |
 
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/api/auth/register` | Create admin account (admin email only, once) |
-| POST | `/api/auth/login` | Login, returns JWT |
-| GET | `/api/auth/me` | Current user (Bearer token) |
+Redeploy after changing env vars.
 
-## Portfolio routes
+## Routes
 
 | Method | Path | Auth |
 |--------|------|------|
+| GET | `/health` | Public |
+| POST | `/api/auth/register` | Public (admin email only) |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/auth/me` | JWT |
 | GET | `/api/portfolio` | Public |
 | PUT | `/api/portfolio/:section` | Admin JWT |
