@@ -99,3 +99,19 @@ export const getMe = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const getSetupStatus = async (_req, res) => {
+  try {
+    const adminEmail = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+    const existingAdmin = adminEmail
+      ? await User.findOne({ email: adminEmail })
+      : await User.findOne({ role: "admin" });
+
+    res.json({
+      adminRegistered: Boolean(existingAdmin),
+      adminEmail: adminEmail || null,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

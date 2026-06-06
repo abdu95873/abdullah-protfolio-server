@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express from "express";
 import authRoutes from "./routes/auth.js";
 import connectDB from "./lib/connectDB.js";
+import { isAllowedOrigin } from "./lib/allowedOrigins.js";
 import portfolioRoutes from "./routes/portfolio.js";
 
 dotenv.config();
@@ -12,19 +13,12 @@ const app = express();
 app.use(
   cors({
     origin(origin, callback) {
-      const allowed = [
-        "http://localhost:5173",
-        ...(process.env.CLIENT_URL || "")
-          .split(",")
-          .map((value) => value.trim())
-          .filter(Boolean),
-      ];
-
-      if (!origin || allowed.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         callback(null, true);
         return;
       }
 
+      console.warn("CORS blocked origin:", origin);
       callback(null, false);
     },
     credentials: true,
